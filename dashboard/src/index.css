@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-zinc-200 font-sans antialiased;
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(52, 211, 153, 0.07), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  @apply bg-accent/40 text-white;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-white/10;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-white/[0.03] backdrop-blur-sm shadow-lg shadow-black/20;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-white/[0.14] hover:bg-white/[0.05];
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-all duration-150 focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-lg shadow-accent/25 hover:bg-accent-bright;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09];
+  }
+  .btn-danger {
+    @apply btn border border-rose2/30 bg-rose2/10 text-rose2 hover:bg-rose2/20;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+  }
+  .td {
+    @apply px-4 py-3 text-sm text-zinc-300 align-middle;
+  }
+  .row-hover {
+    @apply transition-colors hover:bg-white/[0.03];
+  }
+}
+
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,22 @@
+services:
+  veobridge:
+    build: .
+    image: veobridge:latest
+    container_name: veobridge
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      VEOBRIDGE_PORT: "8080"
+      VEOBRIDGE_HOST: "0.0.0.0"
+      # Encrypt stored upstream credentials (generate your own):
+      # node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+      VEOBRIDGE_ENCRYPTION_KEY: ""
+      # Admin dashboard password (leave empty to auto-generate; it will be
+      # written to the data volume as admin_password.txt).
+      VEOBRIDGE_ADMIN_PASSWORD: ""
+      VEOBRIDGE_LOG_LEVEL: "info"
+    volumes:
+      - veobridge-data:/app/data
+volumes:
+  veobridge-data:
